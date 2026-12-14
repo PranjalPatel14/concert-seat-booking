@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeatRush · Concert Seat Booking</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">♪</span>
+      <div>
+        <strong>SeatRush</strong>
+        <small>Live in Concert · Main Hall</small>
+      </div>
+    </div>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <div class="user">
+      <label for="userId">You are</label>
+      <input id="userId" maxlength="64" autocomplete="off">
+      <span id="live" class="live off" title="Live seat updates">● Live</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: the hall -->
+    <section class="hall">
+      <div class="stage">STAGE</div>
+      <div class="seat-map-wrap">
+        <div id="seatMap" class="seat-map" role="grid" aria-label="Seat map"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <!-- Right: what the user is doing -->
+    <aside class="panel">
+      <!-- Step 1: choose seats -->
+      <div id="selectCard" class="card">
+        <h2>1 · Choose your seats</h2>
+        <ul id="selectionList" class="seat-list"></ul>
+        <p id="selectionEmpty" class="muted">Click free seats on the map.</p>
+        <div class="total"><span>Total</span><strong id="selectionTotal">$0</strong></div>
+        <button id="holdBtn" class="btn primary" disabled>Hold seats</button>
+        <p class="muted small" id="holdHint"></p>
+
+        <div class="divider"><span>or let us pick</span></div>
+        <div class="best">
+          <select id="bestCount" aria-label="Number of seats"></select>
+          <select id="bestTier" aria-label="Price tier"><option value="">Any tier</option></select>
+          <button id="bestBtn" class="btn">Best available</button>
+        </div>
+        <p class="muted small">Finds seats next to each other, closest to the stage and the centre.</p>
+      </div>
+
+      <!-- Step 2: pay before the timer runs out -->
+      <div id="payCard" class="card hidden">
+        <h2>2 · Pay before time runs out</h2>
+        <div class="timer"><div id="timerBar" class="timer-bar"></div></div>
+        <p id="timerText" class="timer-text"></p>
+        <ul id="holdList" class="seat-list"></ul>
+        <div class="total"><span>Total</span><strong id="holdTotal"></strong></div>
+        <label class="field">Card (simulated)
+          <select id="card">
+            <option value="tok_ok">Test card — approves</option>
+            <option value="tok_fail">Test card — declined</option>
+          </select>
+        </label>
+        <button id="payBtn" class="btn primary">Pay now</button>
+        <button id="releaseBtn" class="btn ghost">Release seats</button>
+      </div>
+
+      <!-- Tickets the user has paid for -->
+      <div class="card">
+        <h2>My tickets</h2>
+        <ul id="tickets" class="tickets"></ul>
+        <p id="ticketsEmpty" class="muted">No tickets yet.</p>
+      </div>
+
+      <!-- Live business + operations counters from GET /stats -->
+      <div class="card">
+        <h2>Box office</h2>
+        <dl id="boxOffice" class="box-office"></dl>
+      </div>
+
+      <!-- Demo: many people, one seat -->
+      <div class="card">
+        <h2>Concurrency demo</h2>
+        <p class="muted small">Fires 25 hold requests at once from 25 different bots for one free seat
+          (your first selected seat, or a random one). Only one can win.</p>
+        <button id="rushBtn" class="btn">Simulate rush</button>
+        <p id="rushResult" class="rush-result"></p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+  <script src="app.js"></script>
+</body>
+</html>
